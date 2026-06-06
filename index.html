@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Modern To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">TaskFlow</span>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="toggle-icon sun">☀︎</span>
+        <span class="toggle-icon moon">☽</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Dashboard -->
+    <section class="dashboard" aria-label="Task statistics">
+      <div class="stat-card" id="statTotal">
+        <span class="stat-number" id="totalCount">0</span>
+        <span class="stat-label">Total Tasks</span>
+      </div>
+      <div class="stat-card" id="statPending">
+        <span class="stat-number" id="pendingCount">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card" id="statCompleted">
+        <span class="stat-number" id="completedCount">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-label">Progress</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task Form -->
+    <section class="form-section" aria-label="Add new task">
+      <div class="form-card">
+        <h2 class="form-title">
+          <span id="formTitleText">Add New Task</span>
+        </h2>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="taskName">Task Name <span class="required">*</span></label>
+            <input type="text" id="taskName" placeholder="What needs to be done?" autocomplete="off" />
+          </div>
+          <div class="form-group full-width">
+            <label for="taskDesc">Description</label>
+            <textarea id="taskDesc" placeholder="Add more details (optional)" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="taskDate">Due Date</label>
+            <input type="date" id="taskDate" />
+          </div>
+          <div class="form-group">
+            <label for="taskTime">Due Time</label>
+            <input type="time" id="taskTime" />
+          </div>
+          <div class="form-group">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+          <div class="form-group btn-group">
+            <button id="submitBtn" class="btn btn-primary">
+              <span id="submitBtnText">＋ Add Task</span>
+            </button>
+            <button id="cancelEditBtn" class="btn btn-ghost hidden">✕ Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task List Section -->
+    <section class="tasks-section" aria-label="Task list">
+      <div class="tasks-controls">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Search tasks…" autocomplete="off" />
+        </div>
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+          <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        </div>
+      </div>
+
+      <!-- Pending Tasks -->
+      <div class="task-group" id="pendingGroup">
+        <h3 class="group-heading">
+          <span class="group-dot pending-dot"></span>
+          Pending Tasks
+          <span class="group-badge" id="pendingBadge">0</span>
+        </h3>
+        <div id="pendingList" class="task-list" aria-label="Pending tasks"></div>
+        <p class="empty-state hidden" id="pendingEmpty">No pending tasks. 🎉</p>
+      </div>
+
+      <!-- Completed Tasks -->
+      <div class="task-group" id="completedGroup">
+        <h3 class="group-heading">
+          <span class="group-dot completed-dot"></span>
+          Completed Tasks
+          <span class="group-badge" id="completedBadge">0</span>
+        </h3>
+        <div id="completedList" class="task-list" aria-label="Completed tasks"></div>
+        <p class="empty-state hidden" id="completedEmpty">No completed tasks yet.</p>
+      </div>
+
+      <p class="empty-state hidden" id="noResults">No tasks found matching your search.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>TaskFlow &copy; 2025 — Built with ♥</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
