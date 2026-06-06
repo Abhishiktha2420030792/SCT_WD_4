@@ -173,6 +173,10 @@ Then visit `http://localhost:8080`
 
 ---
 
+DEPLYMENT:
+
+https://sct-wd-4-2kwz.onrender.com
+
 ## 👨‍💻 Author
 
 Built as part of an internship project submission. Suitable for GitHub portfolios and deployment on GitHub Pages or Render.
